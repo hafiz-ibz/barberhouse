@@ -30,7 +30,12 @@ class _BookingListScreenState extends State<BookingListScreen> {
           .map((e) => Booking.fromJson(e))
           .toList();
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() {
+  setState(() {
+    _future = _load();
+  });
+}
+
 
   Future<void> _go(Widget page) async {
     final changed = await Navigator.push<bool>(
